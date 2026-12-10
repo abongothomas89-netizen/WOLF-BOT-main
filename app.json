@@ -9,7 +9,7 @@
   },
   "env": {
     "SESSION_ID": {
-      "description": "REQUIRED: Your WhatsApp session ID. Must begin with 'WOLF-BOT:'",
+      "description": "REQUIRED: Your WhatsApp session ID. Must begin with 'PRIMACY-SPX:~ey'",
       "value": "",
       "required": true
     },

@@ -13,7 +13,7 @@
   },
   "variables": {
     "SESSION_ID": {
-      "description": "REQUIRED: Your session ID. Must begin with 'WOLF-BOT'",
+      "description": "REQUIRED: Your session ID. Must begin with 'PRIMACY-SPX:~ey'",
       "required": true
     }
   }

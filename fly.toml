@@ -9,8 +9,8 @@
 #  4. Create ONE persistent volume (data + session live together):
 #       fly vol create wolfbot_data --size 1 --region lad
 #  5. Set secrets that can't live in this file (public repo):
-#       fly secrets set SESSION_ID="WOLF-BOT:your-session-string-here"
-#       fly secrets set DATABASE_URL="postgres://user:pass@host:5432/db?sslmode=require"
+#       fly secrets set SESSION_ID="PRIMACY-SPX:~eyyour-session-string-here"
+#       fly secrets set DATABASE_URL="postgres://user:password@host:5432/db?sslmode=require"
 #  6. fly deploy
 #
 #  Every future deploy is just: fly deploy
