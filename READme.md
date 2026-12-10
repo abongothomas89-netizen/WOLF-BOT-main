@@ -160,14 +160,34 @@ Or deploy directly using the deploy button above for a one-click cloud setup.
 
 ## 🌐 Deployment Platforms
 
-WOLFBOT runs on all major platforms:
+Deploy this repository as a Node.js web service on Heroku or Render. Both platforms need a complete WhatsApp session ID before the bot can start.
 
-- **Replit** — recommended for beginners, always-on
-- **Heroku** — cloud deployment with one click
-- **Railway** — fast and simple cloud hosting
-- **Render** — free tier available
-- **VPS/Ubuntu** — full control, production-ready
-- **Termux (Android)** — run directly from your Android phone
+### Prepare the required environment variables
+
+1. Generate a full session ID from the [Session Pair Page](https://7-w.vercel.app/wolf.html). It must begin exactly with `PRIMACY-SPX:~ey`. The prefix by itself is not a valid session ID.
+2. Set `SESSION_ID` to the full generated value in the hosting platform's environment-variable settings. Do not commit it to GitHub or paste it into the README.
+3. Set `OWNER_NUMBER` to the owner’s phone number in international format, using digits only (for example, `254…`).
+4. Optionally set `DATABASE_URL` if you use an external PostgreSQL database. Other optional settings are listed in [`.env.example`](.env.example).
+
+### Deploy on Heroku
+
+1. Create a Heroku app, open its **Deploy** tab, connect GitHub, and select `abongothomas89-netizen/WOLF-BOT-main` and the `main` branch. See [Heroku’s GitHub integration guide](https://devcenter.heroku.com/articles/github-integration).
+2. Open **Settings → Config Vars** and add `SESSION_ID` and `OWNER_NUMBER`. Add `DATABASE_URL` or other optional variables if needed. Heroku exposes config vars to the app as environment variables; see [Heroku’s Config Vars guide](https://devcenter.heroku.com/articles/config-vars).
+3. Return to **Deploy**, choose **Deploy Branch**, and deploy `main`. You can enable automatic deploys from `main` to deploy future pushes.
+4. Check the Heroku app logs for startup errors. The repository’s `Procfile` defines the web process. Heroku supplies the `PORT` value, so do not hard-code a separate port for the app.
+
+### Deploy on Render
+
+1. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Web Service**, connect GitHub, and select `abongothomas89-netizen/WOLF-BOT-main` on the `main` branch.
+2. Set **Language** to Node. Use `npm install` for **Build Command** and `npm start` for **Start Command**.
+3. In **Environment Variables**, add `SESSION_ID` and `OWNER_NUMBER`. Add `DATABASE_URL` or other optional variables if needed. Leave `PORT` to Render; the web service must listen on the port Render provides and bind to `0.0.0.0`. See [Render’s web service guide](https://render.com/docs/web-services).
+4. Create the service and watch the **Events** and **Logs** tabs until the deploy finishes. Render can deploy later pushes from the connected branch automatically.
+
+### Keep bot data and credentials safe
+
+Heroku dynos and Render services have ephemeral filesystems by default. Local files can be lost when a service restarts or deploys. Use an external database for data that must persist. Render also supports persistent disks on eligible paid services; only files under the disk’s mount path persist. See [Heroku’s dyno filesystem notes](https://devcenter.heroku.com/articles/dynos#ephemeral-filesystem) and [Render’s disk guide](https://render.com/docs/disks).
+
+If startup reports a missing or invalid `SESSION_ID`, check that the full generated value is set and starts exactly with `PRIMACY-SPX:~ey`.
 
 ---
 
